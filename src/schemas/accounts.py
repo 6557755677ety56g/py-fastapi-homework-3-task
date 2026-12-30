@@ -1,6 +1,6 @@
 from pydantic import BaseModel, EmailStr, field_validator
 
-from database import accounts_validators
+from database.validators.accounts import validate_password_strength
 
 
 class UserRegistrationRequestSchema(BaseModel):
@@ -10,7 +10,7 @@ class UserRegistrationRequestSchema(BaseModel):
     @field_validator("password")
     @classmethod
     def validate_password(cls, password: str) -> str:
-        return accounts_validators.validate_password_strength(password)
+        return validate_password_strength(password)
 
 
 class UserRegistrationResponseSchema(BaseModel):

@@ -80,7 +80,7 @@ async def register_user(
         return UserRegistrationResponseSchema(id=cast(int, user.id), email=user.email)
     except HTTPException:
         raise
-    except SQLAlchemyError as error:
+    except Exception as error:
         await db.rollback()
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
@@ -214,7 +214,7 @@ async def complete_password_reset(
 @router.post(
     "/login/",
     response_model=UserLoginResponseSchema,
-    status_code=status.HTTP_201_CREATED
+    status_code=status.HTTP_200_OK
 )
 async def login_user(
         login_data: UserLoginRequestSchema,
